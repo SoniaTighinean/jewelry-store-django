@@ -72,8 +72,6 @@
     </span>
     <nav>
     <ul>
-        <li><a href="{% url 'index' %}">Acasă</a></li>
-        
         {% if perms.magazin_bijuterii.add_produs %}
             <li><a href="{% url 'adauga_produs' %}">Adaugă Produs</a></li>
         {% endif %}
@@ -82,14 +80,9 @@
             <li><a href="{% url 'info' %}">Info</a></li>
             <li><a href="{% url 'log' %}">Loguri</a></li>
         {% endif %}
-        
-        {% if user.is_authenticated %}
-            <li>Salut, {{ user.username }}! (<a href="{% url 'logout' %}">Logout</a>)</li>
-        {% else %}
-            <li><a href="{% url 'login' %}">Login</a></li>
-        {% endif %}
     </ul>
 </nav>
+{% endif %}
 {% if messages %}
     <div class="container-mesaje">
         {% for message in messages %}
@@ -98,7 +91,6 @@
             </div>
         {% endfor %}
     </div>
-{% endif %}
 {% endif %}
     {% block continut %}
     <div class="container">
@@ -111,7 +103,6 @@
     <p><i class="fas fa-envelope"></i> contact@sonigems.ro</p>
     <p><i class="fas fa-phone"></i> 0722 123 456</p>
     <p>&copy; 2026 SoniGems - Bijuterii cu suflet</p>
-    <p>Toate drepturile rezervate 2025</p>
     <p>IP utilizator: {{ user_ip }}</p>
   </footer>
 </body>

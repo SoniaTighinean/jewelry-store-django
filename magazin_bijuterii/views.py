@@ -322,7 +322,7 @@ def afis_produse(request, nume_categorie=None):
         if data_inreg:
             produse = produse.filter(data_adaugare__gte=data_inreg)
                 
-        if 'nr_produse' in form.changed_data:
+        if 'nr_produse' in request.GET and 'nr_produse' in form.changed_data:
             messages.info(request, "Atentie: Deoarece ați modificat paginarea, este posibil să fi sărit peste produse sau să le vedeți dublate.")
     else:
         produse=Produs.objects.none()
