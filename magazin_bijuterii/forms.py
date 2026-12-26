@@ -73,7 +73,6 @@ class ContactForm(forms.Form):
     optiuni_mesaj=[('neselectat','neselectat'), ('reclamatie','reclamatie'), ('intrebare','intrebare'),('review','review'),('cerere','cerere'),('programare','programare')]   
     nume = forms.CharField(max_length=10, label='Nume', required=True,validators=[valid_text,valid_nume])
     prenume=forms.CharField(max_length=10, label='Prenume', required=False,validators=[valid_text,valid_nume])
-    CNP=forms.CharField(min_length=13,max_length=13,label='CNP',required=False)
     data_nasterii=forms.DateField(widget=forms.DateInput(attrs={'type':'date'}),label='Data Nasterii',required=True, validators=[valid_varsta])
     email = forms.EmailField(label='Email', required=True)
     confirmare_email=forms.EmailField(label='Confirmare Email', required=True)
@@ -104,24 +103,6 @@ class ContactForm(forms.Form):
             if not mesaj.endswith(nume):
                 raise forms.ValidationError("La final trebuie semnatura")
             
-        CNP = cleaned_data.get('CNP')
-        data_nasterii = cleaned_data.get('data_nasterii')
-        if CNP and data_nasterii:
-            if CNP[0] in ('1','2'):
-                an_cnp=1900
-            else :
-                an_cnp=2000
-                
-            try:
-                an_cnp=an_cnp + int(CNP[1:3])
-                luna_cnp=int(CNP[3:5])
-                zi_cnp=int(CNP[5:7])
-                if an_cnp != data_nasterii.year or luna_cnp!=data_nasterii.month or zi_cnp!=data_nasterii.day:
-                    raise forms.ValidationError("Data nastrii nu corespunde CNP ului")
-            except ValueError:
-                pass
-            
-        
         return cleaned_data
     
     def clean_mesaj(self):
@@ -135,25 +116,6 @@ class ContactForm(forms.Form):
                 if len(cuvant)>15:
                     raise forms.ValidationError("Lungimea unui cuvant in mesaj nu depaseste 15 caractere")
         return mesaj
-    def clean_CNP(self):
-        CNP=self.cleaned_data.get("CNP")
-        if CNP:
-            if not CNP.isdigit() or len(CNP)!=13:
-                raise forms.ValidationError(" CNP-ul trebuie sa contina 13 cifre.")
-            data=CNP[1:7]
-            if not CNP.startswith(('1','2','5','6')) :
-                raise forms.ValidationError(" Invalid")
-            
-            if CNP[0] in ('1','2'):
-                secol=19
-            else:
-                secol=20
-            
-            try:
-                datetime.strptime(str(secol)+data, "%Y%m%d")
-            except ValueError:
-                raise forms.ValidationError("Data nașterii din CNP este invalidă.")
-        return CNP
     
     def clean_email(self):
         email=self.cleaned_data.get("email")

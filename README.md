@@ -1,21 +1,69 @@
-# Jewelry Store
+# SoniGems: Jewelry Store
 
-Online jewelry store built with Django and PostgreSQL. The user interface is in Romanian.
+A web application for an online jewelry shop, built with Django and PostgreSQL. The user interface is in Romanian.
 
 ## Features
-- Product catalog with product detail pages
-- User registration with email confirmation
-- Login, profile and password change
-- Promotional emails
-- Contact form
+
+**Catalog**
+- Product listing by category, with filtering (name, price range, date added), price sorting and pagination
+- Product detail pages
+- Product creation for users with the right permission, with the sale price computed from purchase price and markup
+
+**Accounts**
+- Custom user model with extra profile fields
+- Registration with email confirmation
+- Login with "remember me", profile page and password change
+- Email alerts to admins after repeated failed logins
+
+**Marketing and administration**
+- Promotional emails targeted by each user's product viewing history
+- Contact form with custom server-side validation
+- Customized Django admin panel
+- Restricted log pages and a custom 403 page
+
+The shopping cart is not implemented yet.
+
+## Tech stack
+
+Python, Django 5.1, PostgreSQL, HTML, CSS
 
 ## Run locally
-1. Create a PostgreSQL database and user matching `proiect/settings.py`, with a schema named `django`.
-2. Create a `.env` file with `SECRET_KEY`, `DB_PASSWORD` and `EMAIL_HOST_PASSWORD`.
-3. Run:
+
+1. Clone the repository and install the dependencies:
+
+```bash
+git clone https://github.com/SoniaTighinean/jewelry-store-django.git
+cd jewelry-store-django
+python -m venv venv
+venv\Scripts\activate        # macOS/Linux: source venv/bin/activate
+pip install -r requirements.txt
+```
+
+2. Create the database in `psql`:
+
+```sql
+CREATE USER sonia WITH PASSWORD 'your_password';
+CREATE DATABASE magazinbijuterii OWNER sonia;
+\c magazinbijuterii
+CREATE SCHEMA django AUTHORIZATION sonia;
+```
+
+3. Create a `.env` file next to `manage.py`:
 
 ```
-pip install -r requirements.txt
+SECRET_KEY='a-long-random-string'
+DB_PASSWORD='your_password'
+EMAIL_HOST_PASSWORD='your_gmail_app_password'
+```
+
+Sending email also requires your own address in `EMAIL_HOST_USER` (`proiect/settings.py`).
+
+4. Start the application:
+
+```bash
 python manage.py migrate
+python manage.py createsuperuser
 python manage.py runserver
 ```
+
+Open http://127.0.0.1:8000/. The database starts empty, so add categories, brands, suppliers and products from http://127.0.0.1:8000/admin/.

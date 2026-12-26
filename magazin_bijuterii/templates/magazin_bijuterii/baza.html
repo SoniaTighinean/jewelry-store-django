@@ -16,13 +16,12 @@
         <li class="dropdown">
           <a href="{% url 'index' %}" class="dropbtn"> Acasa </a>
             <div class="dropdown-content">
-              <a href="{% url 'index' %}#categorii_populare"> Cateogorii populare</a>
+              <a href="{% url 'index' %}#categorii_populare"> Categorii populare</a>
               <a href="{% url 'index' %}#noutati"> Noutati</a>
               <a href="{% url 'index' %}#oferte_speciale"> Oferte Speciale</a>
             </div>
         </li>
 
-        <li><a href="{% url 'colectii' %}">Colectii</a></li>
         <li class="dropdown">
           <a href="{% url 'produse' %}" class="dropbtn">Produse</a>
           <div class="dropdown-content">
@@ -37,9 +36,7 @@
             <a href="{% url 'despre' %}#proces_creatie"> Procesul de Creatie</a>
           </div>
         </li>
-        <li><a href="{% url 'servicii' %}">Servicii Clineti</a></li>
         <li><a href="{% url 'contact' %}">Contact</a></li>
-        <li><a href="{% url 'cos' %}">Cos Virtual</a></li>
         <li style="margin-left: 20px; border-left: 1px solid #ccc; padding-left: 20px;">
             {% if user.is_authenticated %}
                 <a href="{% url 'profil' %}" style="color: green;">

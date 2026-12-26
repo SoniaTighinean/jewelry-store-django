@@ -4,7 +4,9 @@ from django.conf import settings
 from django.shortcuts import render, redirect
 from django.http import HttpResponse
 from urllib.parse import urlparse, parse_qs
-from datetime import datetime, date, timedelta, timezone
+from datetime import datetime, date, timedelta
+from django.utils import timezone
+from django.urls import reverse
 import locale
 from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
 from .models import IncercareLogare, Produs, Categorie , Utilizator, Vizualizare
@@ -14,7 +16,7 @@ import os
 import json
 import time
 from django.contrib.auth import login, logout, update_session_auth_hash
-from django.contrib.auth.decorators import login_required
+from django.contrib.auth.decorators import login_required, permission_required
 from django.contrib.auth.forms import PasswordChangeForm
 from .forms import InregistrareForm, LoginForm, OfertaForm, ProdusForm
 
@@ -110,7 +112,7 @@ def index(request):
 
 
 def afis_data(tip_data):
-    acum= datetime.datetime.now()
+    acum = datetime.now()
     if tip_data == "zi":
         return acum.strftime("%A, %d %B %Y")
 
@@ -150,15 +152,6 @@ def info(request):
         'lista_parametri' : lista_param,
         'user_ip' : ip_client_cerut
     })
-
-def afis_template(request):
-    return render(request,"magazin_bijuterii/exemplu.html",
-        {
-            "titlu_tab":"Titlu fereastra",
-            "titlu_articol":"Titlu afisat",
-            "continut_articol":"Continut text"
-        }
-    )
 
 def log(request):
     if not request.user.groups.filter(name='Administratori_site').exists():
@@ -451,7 +444,6 @@ def contact_view(request):
             date_de_salvat = {
                 'nume' : data['nume'],
                 'prenume' : data['prenume'],
-                'CNP': data['CNP'],
                 'data_nasterii' : varsta_formatata,
                 'email' : data['email'],
                 'tip_mesaj': data['tip_mesaj'],
@@ -517,7 +509,7 @@ def confirma_mail(request, cod):
         if not user.email_confirmat:
             user.email_confirmat=True 
             user.save() 
-            messages.success(request, "Email confiramt cu succes!")
+            messages.success(request, "Email confirmat cu succes!")
         else :
             messages.info(request, "Contul e deja confirmat. ")
     except Utilizator.DoesNotExist:
@@ -538,7 +530,7 @@ def afis_inregistrare(request):
             user.save()
             
             try:
-                link = f"http://127.0.0.1:8000/magazin_bijuterii/confirma_mail/{user.cod}/"
+                link = request.build_absolute_uri(reverse('confirma_mail', args=[user.cod]))
                 
                 context={
                     'nume' : user.last_name ,
@@ -610,7 +602,7 @@ def afis_login(request):
         else:
             IncercareLogare.objects.create(ip=ip_curent, username=username_incercat)
             doua_min = timezone.now() - timedelta(minutes=2)
-            count = IncercareLogare(ip=ip_curent, timestamp__gte=doua_min).count()
+            count = IncercareLogare.objects.filter(ip=ip_curent, timestamp__gte=doua_min).count()
             
             if count >= 3:
                 subiect_sus="Logari suspecte"
@@ -621,9 +613,9 @@ def afis_login(request):
                     message=mesaj_sus,
                     html_message=f"<h1 style='color:red'>{subiect_sus}</h1><p>Username: {username_incercat}<br>IP: {ip_curent}<br>Nr. incercari: {count}</p>"
                 )
-                messages.error("Prea multe incercari ! Administratorii au fost notificati")
+                messages.error(request, "Prea multe incercari ! Administratorii au fost notificati")
             else :
-                messages.error("User sau parola gresita")
+                messages.error(request, "User sau parola gresita")
     else: 
         form = LoginForm()
     return render(request, 'magazin_bijuterii/login.html', {'form' : form })
@@ -645,12 +637,13 @@ def schimbare_parola(request):
             user=form.save()
             update_session_auth_hash (request, user)
             messages.success(request, "Parola schimbata cu succes!")
-        return redirect('profil')
+            return redirect('profil')
     else : 
         form = PasswordChangeForm(request.user)
     return render(request, 'magazin_bijuterii/schimbare_parola.html', {'form': form})
 
 
+@permission_required('magazin_bijuterii.add_oferta', raise_exception=True)
 def adauga_oferta(request):
     if request.method == 'POST':
         form = OfertaForm(request.POST)
@@ -678,22 +671,23 @@ def adauga_oferta(request):
                     try:
                         continut_mail = render_to_string(nume_fisier, context)
                         
-                        mesaje_de_trimis.append((
-                            oferta.subiect,    
-                            continut_mail,    
-                            'admin@site.com',  
-                            emailuri           
-                        ))
+                        for email_dest in emailuri:
+                            mesaje_de_trimis.append((
+                                oferta.subiect,
+                                continut_mail,
+                                settings.DEFAULT_FROM_EMAIL,
+                                [email_dest]
+                            ))
                     except Exception as e:
                         print(f"Eroare la template-ul {nume_fisier}: {e}")
-                    
-                    if mesaje_de_trimis:
-                        send_mass_mail(tuple(mesaje_de_trimis), fail_silently=False)
-                        messages.success(request, f"Ofertele au fost trimise cu succes pentru {len(mesaje_de_trimis)} categorii!")
-                    else:
-                        messages.warning(request, "Oferta s-a salvat, dar niciun utilizator nu are minim 3 vizualizări în categoriile alese.")
-                        
-                    return redirect('index')
+
+            if mesaje_de_trimis:
+                send_mass_mail(tuple(mesaje_de_trimis), fail_silently=False)
+                messages.success(request, f"Ofertele au fost trimise cu succes pentru {len(mesaje_de_trimis)} destinatari!")
+            else:
+                messages.warning(request, "Oferta s-a salvat, dar niciun utilizator nu are minim 3 vizualizări în categoriile alese.")
+
+            return redirect('index')
     else:
         form=OfertaForm()
         

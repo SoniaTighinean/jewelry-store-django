@@ -7,3 +7,4 @@ db.sqlite3
 backup_date.sql
 backup.bat
 magazin_bijuterii/Mesaje/
+.vscode/
