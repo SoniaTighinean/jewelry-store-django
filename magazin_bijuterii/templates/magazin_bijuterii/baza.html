@@ -1,0 +1,121 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SoniGems</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <link rel="stylesheet" href="{% static 'magazin_bijuterii/css/style.css' %}">
+</head>
+<body>
+  <header>
+    <h1>SoniGems</h1>
+    <nav class="navbar">
+      <ul>
+        <li class="dropdown">
+          <a href="{% url 'index' %}" class="dropbtn"> Acasa </a>
+            <div class="dropdown-content">
+              <a href="{% url 'index' %}#categorii_populare"> Cateogorii populare</a>
+              <a href="{% url 'index' %}#noutati"> Noutati</a>
+              <a href="{% url 'index' %}#oferte_speciale"> Oferte Speciale</a>
+            </div>
+        </li>
+
+        <li><a href="{% url 'colectii' %}">Colectii</a></li>
+        <li class="dropdown">
+          <a href="{% url 'produse' %}" class="dropbtn">Produse</a>
+          <div class="dropdown-content">
+            {% for categorie in categorii_menu %}
+            <a href="{% url 'categorii' categorie.nume %}" > <i class="{{categorie.icon}}"></i> {{categorie.nume}}</a>
+            {% endfor %}
+          </div>
+        <li class="dropdown">
+          <a href="{% url 'despre' %}" class="dropbtn"> Despre Noi</a>
+          <div class="dropdown-content">
+            <a href="{% url 'despre' %}#povestea_noastra"> Povestea noastra </a>
+            <a href="{% url 'despre' %}#proces_creatie"> Procesul de Creatie</a>
+          </div>
+        </li>
+        <li><a href="{% url 'servicii' %}">Servicii Clineti</a></li>
+        <li><a href="{% url 'contact' %}">Contact</a></li>
+        <li><a href="{% url 'cos' %}">Cos Virtual</a></li>
+        <li style="margin-left: 20px; border-left: 1px solid #ccc; padding-left: 20px;">
+            {% if user.is_authenticated %}
+                <a href="{% url 'profil' %}" style="color: green;">
+                    <i class="fa-solid fa-user"></i> {{ user.username }}
+                </a>
+                <a href="{% url 'logout' %}" style="margin-left: 10px; color: red;">
+                    <i class="fa-solid fa-right-from-bracket"></i> Ieșire
+                </a>
+            {% else %}
+                <a href="{% url 'login' %}">
+                    <i class="fa-solid fa-right-to-bracket"></i> Login
+                </a>
+                <a href="{% url 'inregistrare' %}" style="margin-left: 10px;">
+                    <i class="fa-solid fa-user-plus"></i> Înregistrare
+                </a>
+            {% endif %}
+        </li>
+      </ul>
+    </nav>
+    <hr>
+  </header>
+  
+  <main>
+    {% if user.is_authenticated %}
+    <span style="border: 1px solid white; padding: 5px; margin-left: 10px;">
+        Salut, {{ user.username }}! 
+        
+        {% if user.is_superuser %}
+            <b style="color: red; background: white; padding: 2px;">(ADMIN)</b>
+        {% else %}
+            <b style="color: lightgreen;">(CLIENT)</b>
+        {% endif %}
+    </span>
+    <nav>
+    <ul>
+        <li><a href="{% url 'index' %}">Acasă</a></li>
+        
+        {% if perms.magazin_bijuterii.add_produs %}
+            <li><a href="{% url 'adauga_produs' %}">Adaugă Produs</a></li>
+        {% endif %}
+
+        {% if user.is_superuser or perms.auth.view_user %}
+            <li><a href="{% url 'info' %}">Info</a></li>
+            <li><a href="{% url 'log' %}">Loguri</a></li>
+        {% endif %}
+        
+        {% if user.is_authenticated %}
+            <li>Salut, {{ user.username }}! (<a href="{% url 'logout' %}">Logout</a>)</li>
+        {% else %}
+            <li><a href="{% url 'login' %}">Login</a></li>
+        {% endif %}
+    </ul>
+</nav>
+{% if messages %}
+    <div class="container-mesaje">
+        {% for message in messages %}
+            <div class="alert message-{{ message.tags }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    </div>
+{% endif %}
+{% endif %}
+    {% block continut %}
+    <div class="container">
+        </div>
+    {% endblock %}
+  </main>
+
+  <footer>
+    <hr>
+    <p><i class="fas fa-envelope"></i> contact@sonigems.ro</p>
+    <p><i class="fas fa-phone"></i> 0722 123 456</p>
+    <p>&copy; 2026 SoniGems - Bijuterii cu suflet</p>
+    <p>Toate drepturile rezervate 2025</p>
+    <p>IP utilizator: {{ user_ip }}</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,12 @@
+Salutare! Adaugă eleganță ținutei tale cu un Colier nou!
+
+Subiect: {{ subiect }}
+
+Am observat că îți plac colierele noastre, așa că ți-am pregătit un discount de {{ reducere }}%.
+Poți folosi această reducere până la data de: {{ data_expirare }}.
+
+Mesajul nostru pentru tine:
+{{ mesaj }}
+
+Nu rata ocazia!
+Echipa Magazin Bijuterii

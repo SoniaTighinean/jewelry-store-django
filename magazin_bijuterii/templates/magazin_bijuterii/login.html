@@ -1,0 +1,32 @@
+{% extends 'magazin_bijuterii/baza.html' %}
+{% block continut %}
+{% if messages %}
+        <ul class="messages">
+            {% for message in messages %}
+                <li>{{ message }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+    
+<h2>Autentificare</h2>
+<form method="post">
+    {% csrf_token %}
+    
+    <p>
+        <label>User:</label>
+        {{ form.username }}
+    </p>
+    <p>
+        <label>Parola:</label>
+        {{ form.password }}
+    </p>
+
+    <p>
+        {{ form.remember_me }} 
+        <label for="id_remember_me">Păstrează-mă logat (1 zi)</label>
+    </p>
+
+    <button type="submit">Logare</button>
+</form>
+<p>Nu ai cont? <a href="{% url 'inregistrare' %}">Inregistreaza-te</a></p>
+{% endblock %}

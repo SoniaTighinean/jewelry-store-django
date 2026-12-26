@@ -1,0 +1,25 @@
+{% extends 'magazin_bijuterii/baza.html' %}
+{% load static %}
+{% block continut %}
+    <h2>Bine ati venit!</h2>
+    <p>
+        Ne bucurăm că ai ajuns pe site-ul nostru. Aici găsești bijuterii simple și elegante, 
+        gândite să aducă puțină strălucire în fiecare zi. Aruncă o privire prin colecțiile noastre!
+    </p>
+    <img src="{% static 'magazin_bijuterii/imagini/main.jpg' %}" alt="main" width="400">
+
+    <div id="categorii_populare"><h2>Categorii populare</h2></div>
+    <p>Cele mai căutate piese ale momentului. Inelele și brățările sunt clar favoritele tuturor.</p>
+    <div id="noutati"><h2>Noutati</h2></div>
+        <p>
+            Tot timpul lucrăm la ceva nou. Aici poți vedea ultimele modele pe care le-am adăugat în magazin. 
+            Sunt piese moderne, perfecte pentru sezonul acesta.
+        </p>
+
+    <div id="oferte_speciale"><h2>Oferte speciale</h2></div>
+        <p>
+            Vrem să îți facem o bucurie, așa că am pregătit câteva reduceri. 
+            Găsești aici accesorii de calitate la un preț mai mic. Grăbește-te până nu se epuizează stocul!
+        </p>
+
+{% endblock %}

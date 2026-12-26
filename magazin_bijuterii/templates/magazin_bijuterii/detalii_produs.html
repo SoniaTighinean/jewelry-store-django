@@ -1,0 +1,21 @@
+{% extends "magazin_bijuterii/baza.html" %}
+
+{% block continut %}
+<div class="container"> <h1>{{ produs.nume }}</h1>
+
+    <div class="detalii-wrapper">
+        {% if produs.imagine %}
+            <img src="{{ produs.imagine.url }}" alt="{{ produs.nume }}" class="imagine-continut">
+        {% endif %}
+
+        <p><strong>Preț:</strong> {{ produs.pret }} Lei</p>
+        <p><strong>Stoc:</strong> {{ produs.stoc }} bucăți</p>
+        <p><strong>Categorie:</strong> {{ produs.categorie }}</p>
+        <p><strong>Descriere:</strong> {{ produs.descriere }}</p>
+        
+        <br>
+        <a href="{% url 'produse' %}" class="btn">Înapoi la produse</a>
+    </div>
+
+</div>
+{% endblock %}

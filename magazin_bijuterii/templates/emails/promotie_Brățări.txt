@@ -1,0 +1,12 @@
+Bună! Îți plac Brățările? Avem ceva pentru tine!
+
+Subiect: {{ subiect }}
+
+Pentru că ești un client fidel al secțiunii de Brățări, beneficiezi de o reducere de {{ reducere }}%.
+Oferta este valabilă doar până la: {{ data_expirare }}.
+
+Notă specială:
+{{ mesaj }}
+
+Te așteptăm la cumpărături!
+Echipa Magazin Bijuterii

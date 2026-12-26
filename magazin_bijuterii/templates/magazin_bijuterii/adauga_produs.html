@@ -1,0 +1,23 @@
+{% extends 'magazin_bijuterii/baza.html' %}
+
+{% block continut %}
+    <h2>Adaugă Produs Nou</h2>
+    <p>Prețul de vânzare va fi calculat automat.</p>
+
+    {% if form.non_field_errors %}
+        <h4>Eroare formular:</h4>
+        <div>
+            {{ form.non_field_errors }}
+        </div>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+        
+        <table>
+            {{ form.as_table }}
+        </table>
+
+        <button type="submit">Calculează Preț și Salvează</button>
+    </form>
+{% endblock %}

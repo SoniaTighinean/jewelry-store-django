@@ -1,0 +1,75 @@
+{% extends "magazin_bijuterii/baza.html" %}
+{% block continut%}
+
+<div class="container"> <form method="get">
+        <table>
+            {{ form.as_table }}
+        </table>
+        <br>
+        <button type="submit" class="btn">Filtreaza</button>
+        <a href="{{ request.path }}" onclick="return confirm('Esti sigur ca vrei sa resetezi filtrele?');">Reseteaza filtrele</a>
+    </form>
+
+    <hr>
+
+    <h1>
+        {% if categoria.icon %}
+            <i class="{{categoria.icon}}"></i> 
+        {% endif %}
+        {{categoria.nume|default:"Toate Produsele"}}
+    </h1>
+    
+    <div>
+        {{categoria.descriere}}
+    </div>
+
+    {% if eroare %} 
+        <div style="color: red; margin: 20px 0;">
+            <h3>{{ eroare }}</h3>
+            <a href="?pagina=1">Înapoi la prima pagină</a>
+        </div>
+    {% endif %}
+
+    {% if messages %}
+        <ul class="messages">
+            {% for message in messages %}
+            <li>{{ message }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    <div class="grid-produse">
+        {% for produs in pagina.object_list %} 
+            <div class="card-produs"> {% if produs.imagine %}
+                    <img src="{{ produs.imagine.url }}" alt="{{ produs.nume }}" class="imagine-continut">
+                {% endif %}
+
+                <h3><a href="{% url 'detalii_produs' produs.id %}">{{ produs.nume }}</a></h3>
+                
+                <p><strong>Preț: {{ produs.pret }} Lei</strong></p>
+                
+                <p>
+                    Categorie: <a href="{% url 'categorii' produs.categorie %}">{{ produs.categorie }}</a>
+                    <i class="{{ produs.categorie.icon }}"></i>
+                </p>
+
+                <a href="{% url 'detalii_produs' produs.id %}" class="btn">Vezi detalii</a>
+            </div>
+        {% empty %}
+            <p>Nu există produse.</p>
+        {% endfor %} 
+    </div>
+
+    <div style="margin-top: 30px; text-align: center;">
+        <p>Pagina {{pagina.number}} din {{pagina.paginator.num_pages}}</p>
+        
+        {% if pagina.has_previous %}
+            <a href="?{{ request.GET.urlencode }}&pagina={{ pagina.previous_page_number }}" class="btn">Anterior</a>
+        {% endif %}
+        
+        {% if pagina.has_next %}
+            <a href="?{{ request.GET.urlencode }}&pagina={{ pagina.next_page_number }}" class="btn">Urmator</a>
+        {% endif %}
+    </div>
+
+</div> {% endblock %}

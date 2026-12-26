@@ -1,0 +1,18 @@
+{% extends 'magazin_bijuterii/baza.html' %}
+{% block continut %}
+<h2>Profilul Meu</h2>
+<p>Bine ai venit, <strong>{{ user.username }}</strong>!</p>
+
+<h3>Date Personale (din Sesiune):</h3>
+<ul>
+    <li>Nume: {{ request.session.date_profil.prenume }} {{ request.session.date_profil.nume }}</li>
+    <li>Email: {{ request.session.date_profil.email }}</li>
+    <li>Telefon: {{ request.session.date_profil.telefon }}</li>
+    <li>Adresa: {{ request.session.date_profil.strada }}, {{ request.session.date_profil.judet }}, {{ request.session.date_profil.tara }}</li>
+    <li>Cod Postal: {{ request.session.date_profil.cod_postal }}</li>
+</ul>
+
+<hr>
+<a href="{% url 'schimbare_parola' %}">Schimba Parola</a> | 
+<a href="{% url 'logout' %}">Deconectare</a>
+{% endblock %}

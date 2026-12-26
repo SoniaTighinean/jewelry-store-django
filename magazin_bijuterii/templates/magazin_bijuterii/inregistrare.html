@@ -1,0 +1,9 @@
+{% extends 'magazin_bijuterii/baza.html' %}
+{% block continut %}
+<h2>Inregistrare</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Creeaza Cont</button>
+</form>
+{% endblock %}

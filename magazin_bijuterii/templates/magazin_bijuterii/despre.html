@@ -1,0 +1,23 @@
+{% extends 'magazin_bijuterii/baza.html' %}
+{% load static %}
+{% block continut %}
+
+<div id="povestea_noastra"><h2>Povestea noastra</h2>
+    <p>
+        Totul a început din simpla pasiune pentru accesorii. Am vrut să creez un loc unde să găsești bijuterii simple, 
+        dar care să iasă în evidență. Nu suntem un brand uriaș, ci o echipă mică ce pune preț pe lucrurile făcute cu atenție. 
+        Vrem ca fiecare client să găsească aici ceva care să-i placă.
+    </p>
+</div>
+
+<div id="proces_creatie"><h2>Procesul de Creatie</h2>
+    <p>
+        Nu ne complicăm inutil. Ne inspirăm din viața de zi cu zi și din natură. 
+        Totul pleacă de la o schiță pe hârtie, alegem materialele cu grijă și apoi lucrăm la fiecare piesă până iese așa cum ne dorim. 
+        E multă muncă în spate, dar ne bucurăm când vedem rezultatul final.
+    </p>
+</div>
+
+<img src="{% static 'magazin_bijuterii/imagini/despre.jpg' %}" alt="Despre" width="400">
+{% endblock %}
+

@@ -1,0 +1,41 @@
+{% extends 'magazin_bijuterii/baza.html' %}
+{% block continut %}
+<div class="container">
+    <h1>Formular Contact</h1>
+
+    {% if form.non_field_errors %} 
+        <div>
+            {{ form.non_field_errors }}
+        </div>
+    {% endif %}
+
+    <form method="POST" action="">
+        {% csrf_token %}
+
+        {% for field in form %}
+            <div >
+                <label>
+                    {{ field.label }}
+                    {% if field.field.required %} <span style="color:red">*</span> {% endif %}
+                </label>
+
+                {{ field }}
+
+                {% if field.help_text %}
+                    <small>{{ field.help_text }}</small>
+                {% endif %}
+
+                {% if field.errors %}
+                    <div style="color:red">
+                        {{ field.errors }}
+                    </div>
+                {% endif %}
+            </div>
+        {% endfor %}
+
+        <button type="submit">Trimite Mesajul</button>
+    </form>
+</div>
+
+
+{% endblock %}

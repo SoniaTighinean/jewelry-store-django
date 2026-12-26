@@ -1,0 +1,12 @@
+Salut! Știm că ești în căutarea inelului perfect!
+
+Subiect: {{ subiect }}
+
+Avem o veste fantastică pentru tine. Pentru că ai vizitat categoria noastră de Inele, îți oferim o reducere specială de {{ reducere }}%.
+Această ofertă este valabilă până la data de: {{ data_expirare }}.
+
+Mesaj din partea echipei:
+{{ mesaj }}
+
+Te așteptăm pe site să îți alegi inelul favorit!
+Echipa Magazin Bijuterii

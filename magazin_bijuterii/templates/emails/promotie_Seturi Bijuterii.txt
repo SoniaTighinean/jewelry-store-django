@@ -1,0 +1,12 @@
+Salut! Pentru o asortare perfectă, alege Seturile noastre!
+
+Subiect: {{ subiect }}
+
+Profita acum de oferta specială la categoria Seturi Bijuterii. Ai un preț mai mic cu {{ reducere }}%!
+Promoția este activă până pe: {{ data_expirare }}.
+
+Detalii campanie:
+{{ mesaj }}
+
+Completează-ți colecția acum!
+Echipa Magazin Bijuterii
