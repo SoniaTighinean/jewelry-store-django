@@ -25,7 +25,7 @@ The shopping cart is not implemented yet.
 
 ## Tech stack
 
-Python, Django 5.1, PostgreSQL, HTML, CSS
+Python, Django 5.2, PostgreSQL, HTML, CSS
 
 ## Run locally
 
