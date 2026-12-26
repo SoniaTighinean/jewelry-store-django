@@ -25,6 +25,7 @@ class ProdusAdmin(admin.ModelAdmin):
     list_display = ('nume', 'pret', 'stoc')
     search_fields = ('nume', 'descriere')
     ordering=('pret',)
+    readonly_fields = ('data_adaugare',)
     
     list_filter=('categorie', 'brand') 
     list_per_page= 5 
