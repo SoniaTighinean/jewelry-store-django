@@ -3,8 +3,6 @@ from . import views
 
 urlpatterns = [
     path("", views.index, name="index"),
-    path("info/", views.info, name="info"),
-    path("log/" ,views.log, name="log"),
     path("despre/", views.view_despre, name="despre" ),
     path("produse/", views.afis_produse, name="produse" ),
     path("cos/", views.view_in_lucru, name="cos" ),
@@ -20,7 +18,6 @@ urlpatterns = [
     path('profil/', views.afis_profil, name='profil'),
     path('profil/schimbare-parola/', views.schimbare_parola, name='schimbare_parola'),
     path('confirma_mail/<str:cod>/', views.confirma_mail, name='confirma_mail'),
-    path('interzis/', views.test_403, name='interzis'),
     path('promotii/', views.adauga_oferta, name='promotii'),
     path('adauga_produs/', views.adauga_produs, name='adauga_produs'),
 ]

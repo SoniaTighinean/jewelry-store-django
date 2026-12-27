@@ -62,8 +62,15 @@ Sending email also requires your own address in `EMAIL_HOST_USER` (`proiect/sett
 
 ```bash
 python manage.py migrate
+python manage.py loaddata demo
 python manage.py createsuperuser
 python manage.py runserver
 ```
 
-Open http://127.0.0.1:8000/. The database starts empty, so add categories, brands, suppliers and products from http://127.0.0.1:8000/admin/.
+To run the test suite:
+
+```bash
+python manage.py test --settings=proiect.settings_test
+```
+
+Open http://127.0.0.1:8000/. The `loaddata demo` command populates sample categories, brands, materials, suppliers, offers and products; you can also manage them from http://127.0.0.1:8000/admin/.

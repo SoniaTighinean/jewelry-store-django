@@ -1,13 +1,14 @@
 {% extends "magazin_bijuterii/baza.html" %}
 {% block continut%}
 
-<div class="container"> <form method="get">
+<div class="container"> <form method="get" class="form-filtru">
         <table>
             {{ form.as_table }}
         </table>
-        <br>
-        <button type="submit" class="btn">Filtreaza</button>
-        <a href="{{ request.path }}" onclick="return confirm('Esti sigur ca vrei sa resetezi filtrele?');">Reseteaza filtrele</a>
+        <div class="form-actiuni">
+            <button type="submit" class="btn">Filtreaza</button>
+            <a href="{{ request.path }}" onclick="return confirm('Esti sigur ca vrei sa resetezi filtrele?');">Reseteaza filtrele</a>
+        </div>
     </form>
 
     <hr>
@@ -52,7 +53,7 @@
         {% endfor %} 
     </div>
 
-    <div style="margin-top: 30px; text-align: center;">
+    <div class="paginare">
         <p>Pagina {{pagina.number}} din {{pagina.paginator.num_pages}}</p>
         
         {% if pagina.has_previous %}

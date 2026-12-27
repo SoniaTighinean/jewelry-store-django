@@ -39,11 +39,6 @@ except Exception:
     except Exception:
         pass
 
-istoric_accesari=[]
-accesare_log=0
-accesare_info=0
-accesare_index=0
-
 def get_ip(request):
     req_headers = request.META
     str_lista_ip = request.META.get('HTTP_X_FORWARDED_FOR')
@@ -51,227 +46,15 @@ def get_ip(request):
         return str_lista_ip.split(',')[-1].strip()
     else:
         return request.META.get('REMOTE_ADDR')
-    
-class Accesare :
-    nr_accesari=0
-
-    def __init__(self,ip_client, url, data):
-        self.ip_client= ip_client
-        self.url= url
-        self.data_stocata= data
-        Accesare.nr_accesari+=1
-        self.id = Accesare.nr_accesari
-        
-    def lista_parametri(self):
-        url_parsat=urlparse(self.url)
-        query_string= url_parsat.query
-        
-        rezultat=[]
-        
-        if query_string:
-            perechi=query_string.split('&')
-            for pereche in perechi:
-                if '=' in pereche:
-                    parti = pereche.split('=',1)
-                    nume = parti[0]
-                    valoare = parti[1]
-                    rezultat.append((nume,valoare))
-                else :
-                    nume = pereche
-                    rezultat.append((nume,None))
-        
-        return rezultat
-    
-    def url(self):
-        return self.url
-    
-    def data(self, string_format=None):
-        if string_format:
-            return self.data_stocata.strftime(string_format)
-        return self.data_stocata 
-    
-    def pagina(self) :
-        url_parsat=urlparse(self.url)
-        return url_parsat.path
 
 def index(request):
-    global accesare_index
-    ip_client_cerut= get_ip(request)
-    url_cerut=request.build_absolute_uri()
-    data_curenta=datetime.now()
-    
-    messages.debug(request, f"Pagina Index accesată de IP: {ip_client_cerut} la {data_curenta}")
-    
-    accesare_noua = Accesare(ip_client=ip_client_cerut, url = url_cerut , data = data_curenta)
-    
-    istoric_accesari.append(accesare_noua)
-    accesare_index+=1
-    return render(request, 'magazin_bijuterii/index.html', {
-        'user_ip' : ip_client_cerut 
-    })
-
-
-def afis_data(tip_data):
-    acum = datetime.now()
-    if tip_data == "zi":
-        return acum.strftime("%A, %d %B %Y")
-
-    elif tip_data == "timp":
-        return acum.strftime("%H:%M:%S")
-    
-    return acum.strftime("%A, %d %B %Y, %H:%M:%S")
-    
-    
-def info(request):
-    if not request.user.groups.filter(name='Administratori_site').exists():
-        return view_403(
-            request,
-            titlu="Acces Respins",
-            mesaj_personalizat="Doar membrii grupului Administratori_site au acces aici."
-        )
-    global accesare_info
-    ip_client_cerut= get_ip(request)
-    url_cerut=request.build_absolute_uri()
-    data_curenta=datetime.now()
-    
-    accesare_noua = Accesare(ip_client=ip_client_cerut, url = url_cerut , data = data_curenta)
-    
-    istoric_accesari.append(accesare_noua)
-    accesare_info+=1
-    data_param =request.GET.get("data")
-    data_html=None
-    if data_param is not None:
-        data_html=afis_data(data_param)
-
-    lista_param=accesare_noua.lista_parametri()
-    nr_param=len(lista_param)
-
-    return render(request,"magazin_bijuterii/info.html", {
-        'data_html' : data_html ,
-        'nr_parametri' : nr_param,
-        'lista_parametri' : lista_param,
-        'user_ip' : ip_client_cerut
-    })
-
-def log(request):
-    if not request.user.groups.filter(name='Administratori_site').exists():
-        return view_403(
-            request,
-            titlu="Acces Respins",
-            mesaj_personalizat="Accesul la log-uri este strict interzis userilor normali."
-        )
-    global accesare_log
-    ip_client_cerut= get_ip(request)
-    url_cerut=request.build_absolute_uri()
-    data_curenta=datetime.now()
-    
-    accesare_noua = Accesare(ip_client=ip_client_cerut, url = url_cerut , data = data_curenta)
-    
-    istoric_accesari.append(accesare_noua)
-    accesare_log+=1
-    
-    nr_ultimele= request.GET.get('ultimele')
-    param_id=request.GET.getlist('iduri')
-    param_tabel=request.GET.get('tabel',"")
-    k=len(istoric_accesari)
-    lista = istoric_accesari[:]
-    eroare=""
-    
-    if nr_ultimele:
-        try:
-            n= int(nr_ultimele)
-            if n > k :
-                eroare=f" Exista doar {k} accesari fata de {n} accesari cerute"
-            elif n> 0 :
-                lista=istoric_accesari[-n:]
-                
-        except ValueError:
-                eroare="Paramentrul trebuie sa fie un numar"
-    elif param_id:
-        iduri_cerute=[]
-        for parametru in param_id:
-            id_strs=parametru.split(',')
-            for id_str in id_strs:
-                try:
-                    id_str=int(id_str.strip())
-                    iduri_cerute.append(id_str)
-                except ValueError:
-                    pass
-                    
-        if  request.GET.get('dubluri') !='true':
-            lista_fara_dubluri=[]
-            for id in iduri_cerute:
-                if id not in lista_fara_dubluri:
-                    lista_fara_dubluri.append(id)
-            iduri_cerute=lista_fara_dubluri
-        
-        lista_filtrata=[]
-        for id in iduri_cerute:
-            for accesare in istoric_accesari:
-                if id==accesare.id:
-                    lista_filtrata.append(accesare)
-                    break
-                
-        lista=lista_filtrata
-
-        
-    param_accesari=request.GET.get('accesari')
-
-    col_posibile = {
-        'id': 'ID', 
-        'ip': 'IP Client', 
-        'url': 'URL', 
-        'data': 'Data'
-    }
-    col_alese=[]
-    if param_tabel=='tot':
-        col_alese=['id', 'ip', 'url', 'data']
-    else:
-        for col in param_tabel.split(','):
-            col=col.strip()
-            if col in col_posibile:
-                col_alese.append(col)
-
-    coloane_tabel = []
-    for col in col_alese:
-        coloane_tabel.append((col, col_posibile[col]))
-        
-    accesare_pagini = {
-        "Pagina index" : accesare_index,
-        "Pagina info" : accesare_info,
-        "Pagina log" : accesare_log
-    }     
-    accesari_max= max(accesare_pagini.values())
-    accesari_min = min(accesare_pagini.values())
-    
-    cele_mai_accesate_pagini=[nume for nume,nr in accesare_pagini.items() if nr == accesari_max]
-    cele_mai_putin_accesate_pagini=[nume for nume,nr in accesare_pagini.items() if nr == accesari_min]
-
-    return render(request, "magazin_bijuterii/log.html", {
-        'eroare' : eroare ,
-        'param_accesari' : param_accesari,
-        'lista' : lista,
-        'param_tabel' : param_tabel,
-        'coloane_tabel': coloane_tabel,
-        'col_alese' : col_alese,
-        'col_posibile' : col_posibile,
-        'pagini_max' : cele_mai_accesate_pagini,
-        'pagini_min' : cele_mai_putin_accesate_pagini,
-        'k' : k,
-        'user_ip' : ip_client_cerut
-    })
+    return render(request, 'magazin_bijuterii/index.html')
 
 def view_despre(request):
-    ip_client_cerut= get_ip(request)
-    return render(request,"magazin_bijuterii/despre.html", {
-        'user_ip' : ip_client_cerut
-        })
-    
+    return render(request, "magazin_bijuterii/despre.html")
+
 def view_in_lucru(request):
-    ip_client_cerut= get_ip(request)
-    return render(request,"magazin_bijuterii/in_lucru.html", {
-        'user_ip' : ip_client_cerut
-        })
+    return render(request, "magazin_bijuterii/in_lucru.html")
     
 from .forms import ProdusFilterForm
     
@@ -709,7 +492,4 @@ def view_403(request, titlu="", mesaj_personalizat=""):
         'n_max': settings.N_MAX_403
     }
     
-    return render(request, 'magazin_bijuterii/403.html', context, status=403) 
-
-def test_403(request):
-    return view_403(request, titlu="Test Interzis", mesaj_personalizat="Aceasta este o pagina de test pentru eroarea 403.")
+    return render(request, 'magazin_bijuterii/403.html', context, status=403)

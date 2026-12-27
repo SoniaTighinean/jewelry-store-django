@@ -1,0 +1,529 @@
+[
+{
+  "model": "magazin_bijuterii.categorie",
+  "pk": 1,
+  "fields": {
+    "nume": "Inele",
+    "descriere": "Inele de logodna,verigete si inele de dama.",
+    "icon": "fa-solid fa-ring"
+  }
+},
+{
+  "model": "magazin_bijuterii.categorie",
+  "pk": 2,
+  "fields": {
+    "nume": "Coliere",
+    "descriere": "Coliere elegante, lanțuri, pandantive și medalioane din metale prețioas",
+    "icon": "fa-solid fa-gem"
+  }
+},
+{
+  "model": "magazin_bijuterii.categorie",
+  "pk": 3,
+  "fields": {
+    "nume": "Cercei",
+    "descriere": "Cercei cu șurub, cercei creole, cercei candelabru și cercei cu pietre",
+    "icon": "fa-solid fa-star"
+  }
+},
+{
+  "model": "magazin_bijuterii.categorie",
+  "pk": 4,
+  "fields": {
+    "nume": "Brățări",
+    "descriere": "Brățări clasice, brățări charm si brățări tennis",
+    "icon": "fa-solid fa-circle-notch"
+  }
+},
+{
+  "model": "magazin_bijuterii.categorie",
+  "pk": 5,
+  "fields": {
+    "nume": "Seturi Bijuterii",
+    "descriere": "Seturi coordonate de bijuterii perfecte pentru cadouri și ocazii speciale",
+    "icon": "fa-solid fa-layer-group"
+  }
+},
+{
+  "model": "magazin_bijuterii.brand",
+  "pk": 1,
+  "fields": {
+    "nume": "Pandora",
+    "tara_origine": "Danemarca",
+    "website": "https://www.pandora.net"
+  }
+},
+{
+  "model": "magazin_bijuterii.brand",
+  "pk": 2,
+  "fields": {
+    "nume": "Swarovski",
+    "tara_origine": "Austria",
+    "website": "https://www.swarovski.com"
+  }
+},
+{
+  "model": "magazin_bijuterii.brand",
+  "pk": 3,
+  "fields": {
+    "nume": "Cartier",
+    "tara_origine": "Franța",
+    "website": "https://www.cartier.com"
+  }
+},
+{
+  "model": "magazin_bijuterii.brand",
+  "pk": 4,
+  "fields": {
+    "nume": "Tiffany & Co",
+    "tara_origine": "SUA",
+    "website": "https://www.tiffany.com"
+  }
+},
+{
+  "model": "magazin_bijuterii.brand",
+  "pk": 5,
+  "fields": {
+    "nume": "Bvlgari",
+    "tara_origine": "Italia",
+    "website": "https://www.bulgari.com"
+  }
+},
+{
+  "model": "magazin_bijuterii.material",
+  "pk": 1,
+  "fields": {
+    "nume": "Aur Galben 14K",
+    "tip": "M",
+    "culoare": "Galben",
+    "disponibil": true
+  }
+},
+{
+  "model": "magazin_bijuterii.material",
+  "pk": 2,
+  "fields": {
+    "nume": "Argint 925",
+    "tip": "M",
+    "culoare": "Argintiu",
+    "disponibil": true
+  }
+},
+{
+  "model": "magazin_bijuterii.material",
+  "pk": 3,
+  "fields": {
+    "nume": "Cuarț Roz",
+    "tip": "PR",
+    "culoare": "Roz",
+    "disponibil": true
+  }
+},
+{
+  "model": "magazin_bijuterii.material",
+  "pk": 4,
+  "fields": {
+    "nume": "Diamant",
+    "tip": "PP",
+    "culoare": "Transparent",
+    "disponibil": true
+  }
+},
+{
+  "model": "magazin_bijuterii.material",
+  "pk": 5,
+  "fields": {
+    "nume": "Ametist",
+    "tip": "PR",
+    "culoare": "Violet",
+    "disponibil": true
+  }
+},
+{
+  "model": "magazin_bijuterii.material",
+  "pk": 6,
+  "fields": {
+    "nume": "Aur Alb 14k",
+    "tip": "M",
+    "culoare": "Alb",
+    "disponibil": true
+  }
+},
+{
+  "model": "magazin_bijuterii.furnizor",
+  "pk": 1,
+  "fields": {
+    "nume": "Bijuterii Premium SRL",
+    "email": "contact@bijuteriipremium.ro",
+    "telefon": "0721234567",
+    "adresa": "Str. Victoriei 15, București"
+  }
+},
+{
+  "model": "magazin_bijuterii.furnizor",
+  "pk": 2,
+  "fields": {
+    "nume": "Gemstone SRL",
+    "email": "contact@gemstone.ro",
+    "telefon": "0722000111",
+    "adresa": "Str. Pietrei, nr. 5, București"
+  }
+},
+{
+  "model": "magazin_bijuterii.furnizor",
+  "pk": 3,
+  "fields": {
+    "nume": "Italian Design Imports",
+    "email": "office@italiandesign.it",
+    "telefon": "+39012345678",
+    "adresa": null
+  }
+},
+{
+  "model": "magazin_bijuterii.furnizor",
+  "pk": 4,
+  "fields": {
+    "nume": "Luxury Gems Import",
+    "email": "info@luxurygems.ro",
+    "telefon": "0743567890",
+    "adresa": "Str. Republicii 23, Timișoara"
+  }
+},
+{
+  "model": "magazin_bijuterii.furnizor",
+  "pk": 5,
+  "fields": {
+    "nume": "Crystal Suppliers",
+    "email": "cristal@suppliers.ro",
+    "telefon": "0765789012",
+    "adresa": "Str. Lascăr Catargiu 12, Iași"
+  }
+},
+{
+  "model": "magazin_bijuterii.oferta",
+  "pk": 1,
+  "fields": {
+    "nume": "Black Friday 2025",
+    "procent_reducere": 50,
+    "data_inceput": "2025-11-29T00:00:00Z",
+    "data_final": "2025-11-30T00:00:00Z",
+    "data_crearii": "2025-11-12T20:16:17.043Z",
+    "subiect": "Oferta Generica",
+    "mesaj": "Aceasta este o oferta veche."
+  }
+},
+{
+  "model": "magazin_bijuterii.oferta",
+  "pk": 2,
+  "fields": {
+    "nume": "Reduceri Valentine's Day",
+    "procent_reducere": 20,
+    "data_inceput": "2026-02-10T00:00:00Z",
+    "data_final": "2026-02-14T00:00:00Z",
+    "data_crearii": "2025-11-12T20:17:10.165Z",
+    "subiect": "Oferta Generica",
+    "mesaj": "Aceasta este o oferta veche."
+  }
+},
+{
+  "model": "magazin_bijuterii.oferta",
+  "pk": 3,
+  "fields": {
+    "nume": "Oferta Săptămânii",
+    "procent_reducere": 15,
+    "data_inceput": "2025-11-10T00:00:00Z",
+    "data_final": "2025-11-17T23:59:00Z",
+    "data_crearii": "2025-11-13T10:14:58.818Z",
+    "subiect": "Oferta Generica",
+    "mesaj": "Aceasta este o oferta veche."
+  }
+},
+{
+  "model": "magazin_bijuterii.oferta",
+  "pk": 4,
+  "fields": {
+    "nume": "Reducere de Iarna",
+    "procent_reducere": 20,
+    "data_inceput": "2025-12-01T00:00:00Z",
+    "data_final": "2026-02-28T23:59:00Z",
+    "data_crearii": "2025-12-02T21:39:49.367Z",
+    "subiect": "Oferta Generica",
+    "mesaj": "Aceasta este o oferta veche."
+  }
+},
+{
+  "model": "magazin_bijuterii.oferta",
+  "pk": 5,
+  "fields": {
+    "nume": "Promo test",
+    "procent_reducere": 20,
+    "data_inceput": "2026-01-01T00:00:00Z",
+    "data_final": "2027-01-01T00:00:00Z",
+    "data_crearii": "2026-01-15T10:34:23.722Z",
+    "subiect": "Reducere la inele",
+    "mesaj": "Aceasta este o oferta ."
+  }
+},
+{
+  "model": "magazin_bijuterii.oferta",
+  "pk": 6,
+  "fields": {
+    "nume": "Promo test",
+    "procent_reducere": 20,
+    "data_inceput": "2026-01-01T00:00:00Z",
+    "data_final": "2027-01-01T00:00:00Z",
+    "data_crearii": "2026-01-15T10:34:57.943Z",
+    "subiect": "Reducere la inele",
+    "mesaj": "Aceasta este o oferta ."
+  }
+},
+{
+  "model": "magazin_bijuterii.oferta",
+  "pk": 7,
+  "fields": {
+    "nume": "Promo test",
+    "procent_reducere": 10,
+    "data_inceput": "2026-01-01T00:00:00Z",
+    "data_final": "2027-01-01T00:00:00Z",
+    "data_crearii": "2026-01-15T10:51:14.211Z",
+    "subiect": "Oferta Generica",
+    "mesaj": "Aceasta este o oferta veche."
+  }
+},
+{
+  "model": "magazin_bijuterii.oferta",
+  "pk": 8,
+  "fields": {
+    "nume": "Promo test",
+    "procent_reducere": 10,
+    "data_inceput": "2026-01-01T00:00:00Z",
+    "data_final": "2027-01-01T00:00:00Z",
+    "data_crearii": "2026-01-15T10:51:15.617Z",
+    "subiect": "Oferta Generica",
+    "mesaj": "Aceasta este o oferta veche."
+  }
+},
+{
+  "model": "magazin_bijuterii.produs",
+  "pk": 1,
+  "fields": {
+    "nume": "Brățară Tennis Diamante",
+    "pret": "6200.00",
+    "stoc": 6,
+    "marime": "19cm",
+    "descriere": "Brățară tennis din aur galben 14K cu 50 diamante de 0.1 carate fiecare",
+    "categorie": 4,
+    "brand": 4,
+    "furnizor": 1,
+    "oferta": 1,
+    "imagine": "produse/Brățară_Tennis_Diamante.jpg",
+    "data_adaugare": "2026-01-13T10:06:36.703Z",
+    "materiale": [
+      1,
+      4
+    ]
+  }
+},
+{
+  "model": "magazin_bijuterii.produs",
+  "pk": 2,
+  "fields": {
+    "nume": "Colier Pandora Hearts",
+    "pret": "450.00",
+    "stoc": 25,
+    "marime": "45cm",
+    "descriere": "Colier argint 925 cu pandantiv inimă și cristale Swarovski",
+    "categorie": 2,
+    "brand": 1,
+    "furnizor": 4,
+    "oferta": null,
+    "imagine": "produse/Colier_Pandora_Hearts.jpg",
+    "data_adaugare": "2026-01-13T10:06:36.703Z",
+    "materiale": [
+      2
+    ]
+  }
+},
+{
+  "model": "magazin_bijuterii.produs",
+  "pk": 3,
+  "fields": {
+    "nume": "Cercei Swarovski Crystal",
+    "pret": "320.00",
+    "stoc": 30,
+    "marime": "1.5cm",
+    "descriere": "Cercei eleganți cu cristale Swarovski autentice și închidere push-back",
+    "categorie": 3,
+    "brand": 2,
+    "furnizor": 5,
+    "oferta": null,
+    "imagine": "produse/Cercei_Swarovski_Crystal.jpg",
+    "data_adaugare": "2026-01-13T10:06:36.703Z",
+    "materiale": [
+      2,
+      5
+    ]
+  }
+},
+{
+  "model": "magazin_bijuterii.produs",
+  "pk": 5,
+  "fields": {
+    "nume": "Brățară Charm Pandora",
+    "pret": "280.00",
+    "stoc": 20,
+    "marime": "18cm",
+    "descriere": "Brățară argint cu sistem de închidere brevetat, compatibilă cu charmuri",
+    "categorie": 4,
+    "brand": 1,
+    "furnizor": 2,
+    "oferta": 3,
+    "imagine": "produse/Brățară_Charm_Pandora.jpg",
+    "data_adaugare": "2026-01-13T10:06:36.703Z",
+    "materiale": [
+      2
+    ]
+  }
+},
+{
+  "model": "magazin_bijuterii.produs",
+  "pk": 6,
+  "fields": {
+    "nume": "Inel Royal Blue",
+    "pret": "2100.00",
+    "stoc": 8,
+    "marime": "53",
+    "descriere": "Un inel sofisticat din aur alb cu un safir sintetic central, înconjurat de mici cristale.",
+    "categorie": 1,
+    "brand": 5,
+    "furnizor": 2,
+    "oferta": null,
+    "imagine": "produse/Inel_Royal_Blue.jpg",
+    "data_adaugare": "2026-01-13T10:06:36.703Z",
+    "materiale": [
+      6
+    ]
+  }
+},
+{
+  "model": "magazin_bijuterii.produs",
+  "pk": 7,
+  "fields": {
+    "nume": "Cericei Silver Hoops",
+    "pret": "120.00",
+    "stoc": 45,
+    "marime": "N/A",
+    "descriere": "Cercei rotunzi (tip verigă), clasici, din argint lucios. Un accesoriu de bază pentru orice ținută.",
+    "categorie": 3,
+    "brand": 4,
+    "furnizor": 3,
+    "oferta": null,
+    "imagine": "produse/Cericei_Silver_Hoops.jpg",
+    "data_adaugare": "2026-01-13T10:06:36.703Z",
+    "materiale": [
+      2
+    ]
+  }
+},
+{
+  "model": "magazin_bijuterii.produs",
+  "pk": 8,
+  "fields": {
+    "nume": "Colier Golden Glow",
+    "pret": "1850.00",
+    "stoc": 10,
+    "marime": "40cm",
+    "descriere": "Un colier la baza gâtului (choker) din aur alb, cu un design minimalist și modern.",
+    "categorie": 2,
+    "brand": 2,
+    "furnizor": 4,
+    "oferta": 4,
+    "imagine": "produse/Colier_Golden_Glow.jpg",
+    "data_adaugare": "2026-01-13T10:06:36.703Z",
+    "materiale": [
+      6
+    ]
+  }
+},
+{
+  "model": "magazin_bijuterii.produs",
+  "pk": 9,
+  "fields": {
+    "nume": "Inel Moonstone Magic",
+    "pret": "280.00",
+    "stoc": 20,
+    "marime": "55",
+    "descriere": "Un inel mistic din argint cu o piatră semiprețioasă de cuarț, care își schimbă reflexiile la lumină.",
+    "categorie": 1,
+    "brand": 1,
+    "furnizor": 2,
+    "oferta": null,
+    "imagine": "produse/Inel_Moonstone_Magic.jpg",
+    "data_adaugare": "2026-01-13T10:06:36.703Z",
+    "materiale": [
+      2,
+      3
+    ]
+  }
+},
+{
+  "model": "magazin_bijuterii.produs",
+  "pk": 11,
+  "fields": {
+    "nume": "Cercei Diamond Studs",
+    "pret": "3500.00",
+    "stoc": 4,
+    "marime": "N/A",
+    "descriere": "Cercei cu șurub, discreți dar valoroși, având câte un diamant mic și strălucitor.",
+    "categorie": 3,
+    "brand": 3,
+    "furnizor": 4,
+    "oferta": null,
+    "imagine": "produse/Cercei_Diamond_Studs.jpg",
+    "data_adaugare": "2026-01-13T10:06:36.703Z",
+    "materiale": [
+      4,
+      6
+    ]
+  }
+},
+{
+  "model": "magazin_bijuterii.produs",
+  "pk": 12,
+  "fields": {
+    "nume": "Set Elegant \"Violet Dream\"",
+    "pret": "380.00",
+    "stoc": 15,
+    "marime": "45 cm/1 cm",
+    "descriere": "Un set rafinat compus din colier și cercei, decorat cu pietre semiprețioase violete. Ideal pentru ținute de seară.",
+    "categorie": 5,
+    "brand": 2,
+    "furnizor": 5,
+    "oferta": 3,
+    "imagine": "produse/Set_Elegant__Violet_Dream.jpg",
+    "data_adaugare": "2026-01-13T10:06:36.703Z",
+    "materiale": [
+      2,
+      5
+    ]
+  }
+},
+{
+  "model": "magazin_bijuterii.produs",
+  "pk": 15,
+  "fields": {
+    "nume": "Cercei argint",
+    "pret": "150.00",
+    "stoc": 10,
+    "marime": "",
+    "descriere": "O descreiere detaliata a cericeilor de argint , foarte foarte frumosi.",
+    "categorie": 3,
+    "brand": 1,
+    "furnizor": 3,
+    "oferta": null,
+    "imagine": "",
+    "data_adaugare": "2026-01-15T11:55:02.990Z",
+    "materiale": []
+  }
+}
+]

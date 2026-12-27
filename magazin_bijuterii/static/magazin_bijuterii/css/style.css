@@ -1,8 +1,19 @@
-@import url('https://fonts.googleapis.com/css2?family=Great Vibes&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap');
+
+* {
+    box-sizing: border-box;
+}
 
 body {
-    font-family: sans-serif;
+    font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
     margin: 0;
+    color: #333;
+    background-color: #fff9fb;
+    line-height: 1.5;
+}
+
+a {
+    color: #880e4f;
 }
 
 header h1 {
@@ -11,7 +22,7 @@ header h1 {
     color: #880e4f;
     text-align: center;
     margin: 20px 0;
-    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
 }
 
 .navbar ul {
@@ -51,8 +62,8 @@ header h1 {
     position: absolute;
     background-color: #ffffff;
     min-width: 180px;
-    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.1);
-    z-index: 1;
+    box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.1);
+    z-index: 10;
     border-top: 3px solid #e91e63;
     border-radius: 0 0 8px 8px;
 }
@@ -75,10 +86,21 @@ header h1 {
     display: block;
 }
 
-.imagine-continut {
-    max-width: 100%;
-    height: auto;
-    width: 400px;
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+main h1, main h2 {
+    color: #880e4f;
+    margin-top: 0;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #f8bbd0;
+    margin: 24px 0;
 }
 
 ul.lista-simpla {
@@ -96,35 +118,296 @@ ul.lista-simpla {
 .container {
     max-width: 1200px;
     margin: 0 auto;
-    padding: 20px;
+    padding: 10px 0;
 }
 
+/* Butoane */
+.btn,
+main button[type="submit"] {
+    display: inline-block;
+    padding: 10px 18px;
+    background-color: #880e4f;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.btn:hover,
+main button[type="submit"]:hover {
+    background-color: #ad1457;
+    color: #ffffff;
+}
+
+/* Grila de produse */
 .grid-produse {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 30px;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 24px;
+    margin-top: 20px;
 }
 
 .card-produs {
-    background-color: white;
+    display: flex;
+    flex-direction: column;
+    background-color: #ffffff;
     border: 1px solid #f8bbd0;
-    padding: 15px;
-    border-radius: 8px;
+    padding: 16px;
+    border-radius: 10px;
     text-align: center;
-    transition: transform 0.3s;
+    box-shadow: 0 2px 8px rgba(136, 14, 79, 0.06);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .card-produs:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 5px 15px rgba(136, 14, 79, 0.1);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(136, 14, 79, 0.14);
+}
+
+.card-produs .imagine-continut {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 6px;
+    margin-bottom: 12px;
+    background-color: #fce4ec;
+}
+
+.card-produs h3 {
+    margin: 8px 0;
+    font-size: 1.1rem;
+}
+
+.card-produs h3 a {
+    text-decoration: none;
+    color: #4a142c;
+}
+
+.card-produs h3 a:hover {
+    color: #ad1457;
+}
+
+.card-produs p {
+    margin: 6px 0;
+}
+
+.card-produs .btn {
+    margin-top: auto;
+    align-self: center;
 }
 
 .imagine-continut {
-    width: 100%;
-    max-width: 400px;
+    max-width: 100%;
+    width: 400px;
     height: auto;
-    border-radius: 4px;
+    border-radius: 8px;
 }
+
+/* Detalii produs */
+.detalii-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px;
+    align-items: flex-start;
+    background-color: #ffffff;
+    border: 1px solid #f8bbd0;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 2px 10px rgba(136, 14, 79, 0.07);
+}
+
+.detalii-wrapper .imagine-continut {
+    width: 100%;
+    max-width: 420px;
+    height: 360px;
+    object-fit: cover;
+    border-radius: 8px;
+    background-color: #fce4ec;
+    flex: 0 0 auto;
+}
+
+.detalii-info {
+    flex: 1 1 280px;
+}
+
+.detalii-info p {
+    margin: 0 0 12px;
+    font-size: 1.02rem;
+}
+
+.detalii-info .btn {
+    margin-top: 8px;
+}
+
+/* Formulare */
+main form {
+    background-color: #ffffff;
+    border: 1px solid #f8bbd0;
+    border-radius: 10px;
+    padding: 24px;
+    max-width: 680px;
+    box-shadow: 0 2px 8px rgba(136, 14, 79, 0.06);
+}
+
+main form.form-filtru {
+    max-width: 100%;
+    padding: 18px 20px;
+    margin-bottom: 16px;
+}
+
+main form table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+main form th,
+main form td {
+    padding: 8px 10px 8px 0;
+    vertical-align: top;
+    text-align: left;
+}
+
+main form th {
+    width: 34%;
+    font-weight: 600;
+    color: #4a142c;
+}
+
+main form p {
+    margin: 0 0 14px;
+}
+
+main form label {
+    display: block;
+    font-weight: 600;
+    color: #4a142c;
+    margin-bottom: 4px;
+}
+
+main form input[type="text"],
+main form input[type="email"],
+main form input[type="password"],
+main form input[type="number"],
+main form input[type="date"],
+main form input[type="file"],
+main form select,
+main form textarea {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid #e0b0c1;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    background-color: #fff;
+}
+
+main form input:focus,
+main form select:focus,
+main form textarea:focus {
+    outline: none;
+    border-color: #ad1457;
+    box-shadow: 0 0 0 3px rgba(173, 20, 87, 0.12);
+}
+
+main form textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+main form input[type="checkbox"] {
+    width: auto;
+    margin-right: 6px;
+    vertical-align: middle;
+}
+
+main form label:has(input[type="checkbox"]),
+main form p:has(> input[type="checkbox"]) label {
+    display: inline;
+    font-weight: normal;
+}
+
+main form small,
+main form .helptext {
+    display: block;
+    color: #666;
+    font-size: 0.85rem;
+    margin-top: 4px;
+}
+
+main form .errorlist {
+    list-style: none;
+    padding: 0;
+    margin: 4px 0 8px;
+    color: #a91b2b;
+    font-size: 0.9rem;
+}
+
+main form.form-filtru table {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px 18px;
+}
+
+main form.form-filtru tbody {
+    display: contents;
+}
+
+main form.form-filtru tr {
+    display: flex;
+    flex-direction: column;
+}
+
+main form.form-filtru th,
+main form.form-filtru td {
+    width: 100%;
+    padding: 0;
+}
+
+.form-actiuni {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    margin-top: 12px;
+}
+
+.paginare {
+    margin-top: 30px;
+    text-align: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+}
+
+.paginare p {
+    width: 100%;
+    margin: 0 0 6px;
+}
+
+/* Mesaje */
+.container-mesaje {
+    margin-bottom: 16px;
+}
+
+.message-success, .message-warning, .message-error, .message-info, .message-debug, .message-default {
+    padding: 12px 16px;
+    margin-bottom: 10px;
+    border-radius: 6px;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.message-success { background-color: #d4edda; color: #155724; }
+.message-warning { background-color: #fff3cd; color: #856404; }
+.message-error   { background-color: #f8d7da; color: #721c24; }
+.message-info    { background-color: #d1ecf1; color: #0c5460; }
+.message-debug,
+.message-default { background-color: #e2e3e5; color: #383d41; }
 
 footer {
     background-color: #fce4ec;
@@ -155,16 +438,31 @@ footer i {
         display: flex;
         flex-direction: column;
     }
-}
 
-.message-success, .message-warning, .message-error, .message-default {
-    padding: 15px;
-    margin-bottom: 10px;
-    border-radius: 5px;
-    border: 1px solid rgba(0,0,0,0.1);
-}
+    main {
+        padding: 14px;
+    }
 
-.message-success { background-color: #d4edda; color: #155724; }
-.message-warning { background-color: #fff3cd; color: #856404; }
-.message-error   { background-color: #f8d7da; color: #721c24; }
-.message-default { background-color: #e2e3e5; color: #383d41; }
+    .detalii-wrapper {
+        padding: 16px;
+    }
+
+    .detalii-wrapper .imagine-continut {
+        max-width: 100%;
+        height: 260px;
+    }
+
+    main form {
+        padding: 16px;
+    }
+
+    main form table,
+    main form tbody,
+    main form tr,
+    main form th,
+    main form td {
+        display: block;
+        width: 100%;
+        padding: 4px 0;
+    }
+}

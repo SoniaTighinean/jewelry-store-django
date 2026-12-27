@@ -75,11 +75,6 @@
         {% if perms.magazin_bijuterii.add_produs %}
             <li><a href="{% url 'adauga_produs' %}">Adaugă Produs</a></li>
         {% endif %}
-
-        {% if user.is_superuser or perms.auth.view_user %}
-            <li><a href="{% url 'info' %}">Info</a></li>
-            <li><a href="{% url 'log' %}">Loguri</a></li>
-        {% endif %}
     </ul>
 </nav>
 {% endif %}
@@ -103,7 +98,6 @@
     <p><i class="fas fa-envelope"></i> contact@sonigems.ro</p>
     <p><i class="fas fa-phone"></i> 0722 123 456</p>
     <p>&copy; 2026 SoniGems - Bijuterii cu suflet</p>
-    <p>IP utilizator: {{ user_ip }}</p>
   </footer>
 </body>
 </html>

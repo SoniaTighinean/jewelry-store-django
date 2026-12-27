@@ -52,7 +52,6 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
-    'magazin_bijuterii.middleware.Procesare',  
 ]
 
 
@@ -78,7 +77,6 @@ TEMPLATES = [
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
                 'magazin_bijuterii.context_processors.menu_categorii',
-                'magazin_bijuterii.context_processors.ip_global'
             ],
         },
     },
